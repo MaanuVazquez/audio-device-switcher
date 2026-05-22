@@ -1,7 +1,11 @@
 import CoreAudio
 import Foundation
 
-let CONFIG_PATH = ("~/scripts/config.json" as NSString).expandingTildeInPath
+let CONFIG_PATH: String = {
+    let executablePath = Bundle.main.executablePath ?? CommandLine.arguments[0]
+    let binaryDir = URL(fileURLWithPath: executablePath).resolvingSymlinksInPath().deletingLastPathComponent()
+    return binaryDir.appendingPathComponent("config.json").path
+}()
 
 struct Config: Codable {
     let input: String

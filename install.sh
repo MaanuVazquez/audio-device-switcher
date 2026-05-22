@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-SCRIPT_DIR="$HOME/scripts"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_PATH="$SCRIPT_DIR/audio-defaults.swift"
 BINARY_PATH="$SCRIPT_DIR/audio-defaults"
 CONFIG_PATH="$SCRIPT_DIR/config.json"
@@ -24,7 +24,6 @@ if [ ! -f "$SOURCE_PATH" ]; then
 fi
 
 # Create directories
-mkdir -p "$SCRIPT_DIR"
 mkdir -p "$HOME/Library/LaunchAgents"
 mkdir -p "$HOME/Library/Logs"
 
